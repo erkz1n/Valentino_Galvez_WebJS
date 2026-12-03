@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documento de diseño y memoria del proyecto APEX / F1.">
+  <title>Documento de diseño — APEX / F1</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="design-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="index.html" aria-label="APEX F1, inicio"><span class="brand-mark" aria-hidden="true"></span><span>APEX<span class="brand-slash">/</span>F1</span></a>
+    <button class="menu-button" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-button><span class="sr-only">Abrir menú</span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal" data-menu><a href="index.html">Portada</a><a href="campeonato.html">Campeonato</a><a href="index.html#noticias">Historias</a><a class="is-active" href="diseno.html">Diseño</a></nav>
+    <button class="theme-button" type="button" aria-pressed="false" data-theme-button><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Modo noche</span></button>
+  </header>
+
+  <main id="contenido" class="design-document">
+    <header class="design-cover">
+      <p class="eyebrow"><span>Memoria de proyecto</span><span>UD8 / 2026</span></p>
+      <h1>APEX / F1<br><em>Sistema de diseño.</em></h1>
+      <p>Diseño, decisiones, funcionalidades y aprendizaje de una publicación digital sobre Fórmula 1.</p>
+    </header>
+
+    <nav class="design-index" aria-label="Índice del documento">
+      <span>Índice</span><a href="#concepto">01 Concepto</a><a href="#sistema">02 Sistema visual</a><a href="#estructura">03 Estructura</a><a href="#funciones">04 Funcionalidades</a><a href="#proceso">05 Proceso</a><a href="#fuentes">06 Fuentes</a>
+    </nav>
+
+    <section class="design-section" id="concepto">
+      <div class="design-number">01</div><div><p class="kicker">Concepto y público</p><h2>Velocidad con contexto.</h2>
+      <p>APEX / F1 es una revista digital independiente que presenta la actualidad de la Fórmula 1 mediante datos claros y piezas editoriales breves. Está dirigida a seguidores jóvenes que ya conocen el deporte, pero quieren entender mejor la estrategia, la tecnología y las decisiones que ocurren detrás de cada resultado.</p>
+      <p>La mayoría de webs deportivas compiten por mostrar muchas noticias al mismo tiempo. Aquí se ha buscado lo contrario: menos elementos, más jerarquía y pausas visuales. El nombre “APEX” alude al vértice de una curva, el punto en el que precisión y velocidad se encuentran, y resume el carácter del proyecto.</p></div>
+    </section>
+
+    <section class="design-section" id="sistema">
+      <div class="design-number">02</div><div><p class="kicker">Sistema visual</p><h2>Editorial, técnico y humano.</h2>
+      <p>La dirección visual mezcla una revista impresa con señales de telemetría. Los grandes titulares de Syne aportan personalidad editorial; Manrope mantiene legibles los textos y DM Mono diferencia datos, etiquetas y metadatos. Esta combinación evita el aspecto de una plantilla deportiva genérica.</p>
+      <div class="palette" aria-label="Paleta de colores"><div style="--swatch:#ee2e24"><span>Signal Red</span><code>#EE2E24</code></div><div style="--swatch:#f2f0e9"><span>Warm Paper</span><code>#F2F0E9</code></div><div style="--swatch:#11110f"><span>Carbon</span><code>#11110F</code></div><div style="--swatch:#b7ff39"><span>Telemetry</span><code>#B7FF39</code></div></div>
+      <h3>Decisiones responsive</h3><p>El CSS se ha escrito mobile first. En móvil todo sigue una única columna y los controles ocupan suficiente superficie táctil. A partir de 768 px aparecen composiciones de dos columnas; en escritorio se amplía el espacio en blanco y la portada se vuelve asimétrica. Ningún ancho depende de píxeles fijos que puedan provocar scroll horizontal.</p></div>
+    </section>
+
+    <section class="design-section" id="estructura">
+      <div class="design-number">03</div><div><p class="kicker">Wireframes y arquitectura</p><h2>Tres páginas, una narrativa.</h2>
+      <div class="wireframes"><figure><div class="wire mobile-wire"><i></i><b></b><span></span><span></span><span></span></div><figcaption>Móvil · 360 px</figcaption></figure><figure><div class="wire desktop-wire"><i></i><b></b><span></span><span></span><span></span></div><figcaption>Escritorio · 1280 px</figcaption></figure></div>
+      <p><strong>index.html</strong> funciona como portada: introduce la marca, resume el campeonato, permite explorar noticias y contiene el formulario. <strong>campeonato.html</strong> concentra las tablas y la comparación visual de puntos. <strong>diseno.html</strong> documenta el razonamiento del proyecto. Mantener estas responsabilidades separadas facilita la navegación y evita una página excesivamente larga.</p></div>
+    </section>
+
+    <section class="design-section" id="funciones">
+      <div class="design-number">04</div><div><p class="kicker">JavaScript</p><h2>Funciones que responden.</h2>
+      <div class="feature-table-wrap"><table class="feature-table"><thead><tr><th>Funcionalidad</th><th>Evento</th><th>Funciones</th><th>Cambio visible</th></tr></thead><tbody>
+        <tr><td>Menú móvil</td><td>click</td><td>toggleMenu()</td><td>Añade una clase y actualiza aria-expanded.</td></tr>
+        <tr><td>Tema oscuro</td><td>click</td><td>applyTheme(), toggleTheme()</td><td>Cambia variables CSS y guarda la elección.</td></tr>
+        <tr><td>Noticias dinámicas</td><td>DOMContentLoaded</td><td>renderNews()</td><td>Crea tarjetas desde un array de objetos.</td></tr>
+        <tr><td>Buscar y filtrar</td><td>input / click</td><td>filterNews(), renderNews()</td><td>Reduce las tarjetas y anuncia resultados.</td></tr>
+        <tr><td>Favoritos</td><td>click</td><td>toggleFavorite()</td><td>Actualiza el icono y localStorage.</td></tr>
+        <tr><td>Clasificaciones secretas</td><td>click / input</td><td>renderStandings(), createStandingRow()</td><td>Alterna pilotos/equipos, filtra filas y gira cada tarjeta para revelar su identidad.</td></tr>
+        <tr><td>Formulario</td><td>submit / input</td><td>validateForm(), showFieldError()</td><td>Muestra errores junto al campo.</td></tr>
+        <tr><td>Animaciones</td><td>intersección</td><td>setupRevealObserver()</td><td>Activa elementos al entrar en pantalla.</td></tr>
+      </tbody></table></div>
+      <p>Los datos se guardan en arrays de objetos porque todos los pilotos, equipos y noticias comparten la misma estructura. JavaScript recorre esos arrays y crea cada elemento con <code>createElement</code>. Así, añadir contenido consiste en agregar un objeto, sin duplicar bloques de HTML.</p></div>
+    </section>
+
+    <section class="design-section" id="proceso">
+      <div class="design-number">05</div><div><p class="kicker">Problemas y soluciones</p><h2>Lo que no salió a la primera.</h2>
+      <h3>Una sola lógica para tres páginas</h3><p>El mismo archivo JavaScript se carga en todo el sitio, pero no todos los elementos existen en todas las páginas. La primera versión intentaba añadir eventos directamente y producía errores con elementos nulos. Se resolvió comprobando cada elemento antes de utilizarlo y separando la inicialización en funciones pequeñas.</p>
+      <h3>Tablas legibles en móvil</h3><p>Una tabla tradicional obligaba a hacer zoom o generaba desplazamiento horizontal. En pantallas pequeñas cada fila se transforma visualmente en una tarjeta y se ocultan columnas secundarias. A partir de 768 px recupera el aspecto de tabla. Los datos no cambian; solo cambia su presentación mediante CSS.</p>
+      <h3>Movimiento sin perjudicar la accesibilidad</h3><p>Las animaciones aportaban ritmo, pero podían resultar molestas. Se añadió una consulta <code>prefers-reduced-motion</code>: si el sistema del usuario solicita menos movimiento, las transiciones y el ticker se detienen. Los contenidos siguen siendo visibles sin depender de la animación.</p>
+      <h3>Versión 2</h3><p>Una siguiente versión podría consumir una API pública para actualizar resultados, añadir una página de circuitos con mapas SVG y permitir comparar dos pilotos. También se podría incorporar un selector de temporada y pruebas automatizadas de accesibilidad.</p></div>
+    </section>
+
+    <section class="design-section" id="fuentes">
+      <div class="design-number">06</div><div><p class="kicker">Créditos y fuentes</p><h2>Contenido trazable.</h2>
+      <ul class="source-list"><li>Clasificaciones y referencias informativas: <a href="https://www.formula1.com/en/results/2026/drivers" target="_blank" rel="noopener">Formula1.com — resultados 2026</a>.</li><li>Fotografía principal: Talon-Kai Honeyman en <a href="https://unsplash.com/photos/MFBvSfwuGUI" target="_blank" rel="noopener">Unsplash</a>, utilizada bajo la licencia Unsplash.</li><li>Monoplazas de los artículos: <a href="https://unsplash.com/photos/LzQSYVRqCFU" target="_blank" rel="noopener">Nenad Kaevik</a>, <a href="https://unsplash.com/photos/KJuB7nTF58k" target="_blank" rel="noopener">Matys Ouvrard</a>, <a href="https://unsplash.com/photos/W0haDrVTW58" target="_blank" rel="noopener">fotografía de Singapur</a>, <a href="https://unsplash.com/photos/C9nuqTDpt50" target="_blank" rel="noopener">Nikolai Grønlund</a> y <a href="https://unsplash.com/photos/CLI_odKQ5vY" target="_blank" rel="noopener">Maxime Agnelli</a>, bajo licencia Unsplash.</li><li>Tipografías Syne, Manrope y DM Mono: <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>.</li><li>Textos, diseño, HTML, CSS y JavaScript: creados específicamente para este proyecto educativo con asistencia de IA; el código ha sido organizado y comentado para poder estudiarlo y explicarlo.</li></ul></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>APEX/F1</span></a><p>Proyecto educativo independiente. No afiliado a Formula 1®.</p><nav aria-label="Enlaces del pie"><a href="index.html">Portada</a><a href="campeonato.html">Campeonato</a><a href="#contenido">Volver arriba ↑</a></nav><p class="copyright">© <span data-year></span> APEX / F1</p></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clasificación 2026 de pilotos y constructores de Fórmula 1.">
+  <meta name="theme-color" content="#ee2e24">
+  <title>Campeonato 2026 — APEX / F1</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="index.html" aria-label="APEX F1, inicio"><span class="brand-mark" aria-hidden="true"></span><span>APEX<span class="brand-slash">/</span>F1</span></a>
+    <button class="menu-button" type="button" aria-controls="main-nav" aria-expanded="false" data-menu-button><span class="sr-only">Abrir menú</span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal" data-menu>
+      <a href="index.html">Portada</a><a class="is-active" href="campeonato.html">Campeonato</a><a href="index.html#noticias">Historias</a><a href="diseno.html">Diseño</a>
+    </nav>
+    <button class="theme-button" type="button" aria-pressed="false" data-theme-button><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Modo noche</span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="championship-hero">
+      <div class="reveal">
+        <p class="eyebrow"><span>World championship</span><span>2026</span></p>
+        <h1>La tabla<br><em>no miente.</em></h1>
+      </div>
+      <div class="championship-stat reveal reveal-delay"><span>Temporada</span><strong>2026</strong><p>Datos oficiales actualizados tras el GP de Las Vegas, 21 nov. 2026.</p></div>
+    </section>
+
+    <section class="section championship-section" aria-labelledby="standings-title">
+      <div class="section-heading reveal">
+        <p class="kicker">Clasificaciones</p>
+        <h2 id="standings-title">Cada punto.<br>Cada posición.</h2>
+      </div>
+
+      <!-- Los botones cambian la vista sin recargar la página y comunican su estado con aria-selected. -->
+      <div class="standings-tabs" role="tablist" aria-label="Tipo de clasificación">
+        <button id="drivers-tab" class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="standings-panel" data-standing="drivers">Pilotos</button>
+        <button id="teams-tab" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="standings-panel" data-standing="teams">Constructores</button>
+      </div>
+      <div class="table-tools">
+        <label class="search-field table-search"><span class="sr-only">Buscar en la clasificación</span><input id="standings-search" type="search" placeholder="Buscar piloto o equipo..."><span aria-hidden="true">⌕</span></label>
+        <p id="standings-count" aria-live="polite"></p>
+      </div>
+      <div class="standings-table" id="standings-panel" role="tabpanel" aria-labelledby="drivers-tab">
+        <div class="standings-head" aria-hidden="true"><span>Pos.</span><span>Competidor</span><span>Equipo</span><span>Puntos</span><span></span></div>
+        <div id="standings-body"></div>
+      </div>
+      <p class="data-source">Fuente: <a href="https://www.formula1.com/en/results/2026/drivers" target="_blank" rel="noopener">Formula1.com</a>. Consulta realizada el 27/11/2026. Esta demo no actualiza datos en tiempo real.</p>
+    </section>
+
+    <section class="section comparison" aria-labelledby="comparison-title">
+      <div class="section-heading reveal"><p class="kicker">La brecha</p><h2 id="comparison-title">La distancia<br>también compite.</h2></div>
+      <div class="bars" id="points-bars"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>APEX/F1</span></a>
+    <p>Proyecto educativo independiente. No afiliado a Formula 1®.</p>
+    <nav aria-label="Enlaces del pie"><a href="index.html">Portada</a><a href="diseno.html">Documento de diseño</a><a href="#contenido">Volver arriba ↑</a></nav>
+    <p class="copyright">© <span data-year></span> APEX / F1</p>
+  </footer>
+</body>
+</html>
